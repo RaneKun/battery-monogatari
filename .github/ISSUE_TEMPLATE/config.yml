@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/RaneKun/battery-monogatari/discussions
+    about: Use Discussions for questions, ideas and show-and-tell
+  - name: Report a security problem
+    url: https://github.com/RaneKun/battery-monogatari/security/advisories/new
+    about: Private reporting only. Do not open a public issue

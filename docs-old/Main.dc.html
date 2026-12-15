@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Main Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}.k{color:#3CF2B0}.d{color:#FFC857}
+.t{display:inline-block;padding:1px 8px;border:1px solid;border-radius:99px;font-size:11px}
+.i{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:4px 0;border-top:1px solid #2A1D4D}.i a{color:#22E5FF;padding:10px 0}
+.dv{flex:1;display:grid;gap:6px;padding:10px 12px;background:#1C1238;border-radius:10px}.dv i{display:block;height:6px;background:linear-gradient(90deg,#22E5FF,#FF3EA5);border-radius:3px}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#" class="on">Dashboard</a><a href="#">Details</a><a href="#">Analytics</a><a href="#">Reports</a><a href="#">Devices</a><a href="#">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:520px 1fr">
+<section class="c" style="grid-row:span 2;display:grid;justify-items:center;align-content:start;gap:10px">
+<h2 style="justify-self:start">BATTERY 1 · INTERNAL</h2>
+<svg width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="Battery 62 percent, discharging">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22E5FF"/><stop offset="1" stop-color="#FF3EA5"/></linearGradient><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<circle cx="140" cy="140" r="112" fill="none" stroke="#2A1D4D" stroke-width="16"/>
+<circle cx="140" cy="140" r="112" fill="none" stroke="url(#g)" stroke-width="16" stroke-dasharray="436 704" transform="rotate(-90 140 140)" filter="url(#f)" opacity=".8"/>
+<circle cx="140" cy="140" r="112" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="436 704" transform="rotate(-90 140 140)"/>
+<circle cx="140" cy="140" r="134" fill="none" stroke="#3A2A66" stroke-width="4" stroke-dasharray="3 39"/>
+<text x="140" y="148" text-anchor="middle" fill="#EDE7FF" style="font:600 60px Orbitron,sans-serif">62%</text>
+<text x="140" y="178" text-anchor="middle" fill="#22E5FF" style="font:600 13px Inter,sans-serif;letter-spacing:.14em">DISCHARGING</text>
+</svg>
+<div style="display:flex;gap:30px;text-align:center">
+<div><div class="m a" style="font-size:22px">≈ 4 h 12 m</div><div class="g">Runtime · estimated</div></div>
+<div><div class="m" style="font-size:22px">−9.4 W</div><div class="g">Power draw</div></div>
+<div><div class="m k" style="font-size:22px">91%</div><div class="g">Health · Excellent</div></div>
+</div>
+<p class="g" style="margin:0;text-align:center;max-width:400px">Capacity is 91% of design, above the 80% end-of-life guide.</p>
+</section>
+<section class="c"><h2>LAST 24 HOURS</h2>
+<svg viewBox="0 0 486 176" width="100%" role="img" aria-label="Battery level over 24 hours: 70 percent falling to 40, charging to 100, holding, then falling to 62 percent now">
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22E5FF" stop-opacity=".4"/><stop offset="1" stop-color="#22E5FF" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 20H486M0 75H486M0 130H486" stroke="#2A1D4D"/>
+<path d="M0 53L80 86 131 20H262L480 62V130H0Z" fill="url(#a)"/>
+<path d="M0 53L80 86 131 20H262L480 62" fill="none" stroke="#22E5FF" stroke-width="2.5"/>
+<path d="M0 147h80M262 147h218" stroke="#22E5FF" stroke-width="6"/><path d="M80 147h51" stroke="#3CF2B0" stroke-width="6"/><path d="M131 147h131" stroke="#B79CFF" stroke-width="6"/>
+<circle cx="480" cy="62" r="5" fill="#FF3EA5"/>
+<g fill="#9A8FC0" font-size="11" font-family="JetBrains Mono"><text x="0" y="172">18:00</text><text x="116" y="172">00:00</text><text x="238" y="172">06:00</text><text x="358" y="172">12:00</text><text x="446" y="172">now</text></g>
+</svg>
+<p class="g" style="margin:4px 0 0;font-size:12px"><span class="a">Discharging</span> · <span class="k">charging</span> · <span style="color:#B79CFF">plugged in</span></p>
+</section>
+<section class="c"><h2>INSIGHTS</h2>
+<div class="i"><span class="m a">I-01</span><span>Battery health is Excellent (91%).</span><a href="#">Evidence</a></div>
+<div class="i"><span class="m a">I-03</span><span>Plugged in at 100% for 9 h on 5 of the last 7 days.</span><a href="#">Evidence</a></div>
+<div class="i"><span class="m a">I-02</span><span>Capacity moved from 66.9 to 63.7 Wh in 214 days (−4.8%).</span><a href="#">Evidence</a></div>
+</section>
+<section class="c" style="grid-column:1/3"><h2>DEVICES</h2>
+<div style="display:flex;gap:16px">
+<div class="dv"><span>Earbuds <b class="m a">72%</b></span><i style="width:72%"></i></div>
+<div class="dv"><span>Controller <b class="m a">41%</b></span><i style="width:41%"></i></div>
+<div class="dv"><span>Mouse</span><span class="t d">Not reported</span></div>
+</div>
+</section>
+<p class="m g" style="grid-column:1/3;margin:0;font-size:12px">Collector running · render tier Standard · last sample 2 s ago</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

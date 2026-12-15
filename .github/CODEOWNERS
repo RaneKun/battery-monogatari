@@ -1,0 +1,5 @@
+# Every change is reviewed by the maintainer. Add a second reviewer here when a contributor joins.
+*                @RaneKun
+/.github/        @RaneKun
+/Directory.*     @RaneKun
+/docs/adr/       @RaneKun

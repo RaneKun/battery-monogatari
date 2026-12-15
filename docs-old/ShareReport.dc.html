@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share Device Report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}.ok{color:#3CF2B0}.rm{color:#FFC857}
+.t{display:inline-block;padding:1px 8px;border:1px solid;border-radius:99px;font-size:11px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #22E5FF;background:#1C1238;color:#22E5FF;font:600 14px Inter,sans-serif}.btn.p{background:#22E5FF;color:#0B0714}
+.r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #2A1D4D}
+.pv{background:#0B0714;border:1px solid #2A1D4D;border-radius:10px;padding:12px;font:12px/1.6 'JetBrains Mono',monospace;color:#9A8FC0;white-space:pre}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#">Dashboard</a><a href="#" class="on">Details</a><a href="#">Analytics</a><a href="#">Reports</a><a href="#">Devices</a><a href="#">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:1fr 360px">
+<section class="c"><h2>WHAT WILL BE SHARED · PUBLIC MODE</h2>
+<div class="r"><span>Device class and model</span><span class="ok">Kept</span></div>
+<div class="r"><span>Windows version, build, language, architecture</span><span class="ok">Kept</span></div>
+<div class="r"><span>Battery chemistry, capacities, voltage, power</span><span class="ok">Kept</span></div>
+<div class="r"><span>Raw battery readings (hex)</span><span class="ok">Kept, serial fields zeroed</span></div>
+<div class="r"><span>powercfg report</span><span class="ok">Kept, scrubbed</span></div>
+<div class="r"><span>Serial numbers and unique IDs</span><span class="rm">Removed</span></div>
+<div class="r"><span>Computer name, user name, file paths</span><span class="rm">Removed</span></div>
+<div class="r"><span>Bluetooth addresses and personal device names</span><span class="rm">Removed</span></div>
+<div class="r"><span>Dates</span><span class="rm">Shifted by a random offset</span></div>
+<h2 style="margin-top:16px">PREVIEW OF THE FILE</h2>
+<div class="pv" role="region" aria-label="Preview of the dossier file">{
+  "schema": 1, "mode": "public",
+  "device": { "class": "laptop", "model": "Nova Book 15" },
+  "windows": { "build": 26100, "locale": "en-US", "arch": "x64" },
+  "battery": { "chemistry": "LION", "designMwh": 70000, "fullMwh": 63700,
+               "cycleCount": null, "serial": "[removed]" }
+}</div>
+</section>
+<div style="display:grid;gap:16px;align-content:start">
+<section class="c"><h2>MODE</h2>
+<div style="display:grid;gap:8px" role="radiogroup" aria-label="Report mode">
+<button class="btn p" role="radio" aria-checked="true">Public (default)</button>
+<button class="btn" role="radio" aria-checked="false">Local-full (stays on this PC)</button>
+</div>
+</section>
+<section class="c"><h2>BEFORE YOU POST</h2>
+<div class="r"><span>Canary check</span><span class="m ok">Passed · 0 matches</span></div>
+<div class="r"><span>File size</span><span class="m">84 KB of 1 MB</span></div>
+<p class="g" style="margin:12px 0">Posts to the public repository are public and effectively permanent. The file is released under CC0 1.0.</p>
+<div style="display:grid;gap:10px"><button class="btn">Open the file to check it</button><button class="btn">Save file…</button><button class="btn p">Open GitHub form</button></div>
+<p class="g" style="margin:12px 0 0;font-size:12px">The app makes no network request. Your browser opens the form and you attach the file yourself.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

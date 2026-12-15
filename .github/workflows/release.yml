@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    environment: release
+    strategy:
+      matrix:
+        rid: [win-x64]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Monogatari.slnx --locked-mode -p:ContinuousIntegrationBuild=true
+      - run: dotnet test --solution Monogatari.slnx -c Release
+      - name: Publish probe
+        run: dotnet publish src/Monogatari.Probe/Monogatari.Probe.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:ContinuousIntegrationBuild=true -o artifacts/publish/probe-${{ matrix.rid }}
+      - name: Zip and checksum
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}"
+          foreach ($name in "probe") {
+            $zip = "artifacts/BatteryMonogatari-$name-$v-${{ matrix.rid }}.zip"
+            Compress-Archive -Path "artifacts/publish/$name-${{ matrix.rid }}/*" -DestinationPath $zip
+            (Get-FileHash $zip -Algorithm SHA256).Hash | Out-File "$zip.sha256"
+          }
+      # Signing step goes here once a signing option is chosen (see section 11).
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: artifacts/BatteryMonogatari-*
+          generate_release_notes: true

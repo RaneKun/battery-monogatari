@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battery Report Viewer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}.k{color:#3CF2B0}.d{color:#FFC857}
+.t{display:inline-block;padding:1px 8px;border:1px solid;border-radius:99px;font-size:11px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #22E5FF;background:#1C1238;color:#22E5FF;font:600 14px Inter,sans-serif}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-top:1px solid #2A1D4D;text-align:left}th{font:600 11px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #2A1D4D}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#">Dashboard</a><a href="#">Details</a><a href="#">Analytics</a><a href="#" class="on">Reports</a><a href="#">Devices</a><a href="#">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:1fr 1fr">
+<header style="grid-column:1/3;display:flex;justify-content:space-between;align-items:center">
+<div><div class="m" style="font-size:18px">battery-report.xml</div><div class="g">Generated 29 Nov 2026 · Windows 11 24H2 · <span class="k">Parsed 6 of 6 sections</span></div></div>
+<div style="display:flex;gap:10px"><button class="btn">Generate new report</button><button class="btn">Import file…</button></div>
+</header>
+<section class="c"><h2>INSTALLED BATTERY</h2>
+<div class="r"><span>Nova Cells NC-3S1P-70</span><span class="g">1 of 1</span></div>
+<div class="r"><span>Design capacity</span><span class="m">70.0 Wh</span></div>
+<div class="r"><span>Full-charge capacity</span><span class="m">63.7 Wh</span></div>
+<div class="r"><span>Cycle count</span><span class="t d">Not reported</span></div>
+</section>
+<section class="c"><h2>RUNTIME ESTIMATES</h2>
+<div class="r"><span>At full charge</span><span class="m a">6 h 47 m</span></div>
+<div class="r"><span>At design capacity</span><span class="m a">7 h 27 m</span></div>
+<p class="g" style="margin:8px 0 0;font-size:12px">As reported by Windows, based on observed drain.</p>
+</section>
+<section class="c" style="grid-column:1/3"><h2>CAPACITY HISTORY · LIFETIME OF THIS INSTALLATION</h2>
+<svg viewBox="0 0 1024 160" width="100%" role="img" aria-label="Full-charge capacity falling from 69.4 watt-hours in January 2025 to 63.7 now, against a 70.0 design line">
+<defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22E5FF" stop-opacity=".3"/><stop offset="1" stop-color="#22E5FF" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 38H1024" stroke="#9A8FC0" stroke-dasharray="6 6"/>
+<path d="M0 46L266 59 536 72 708 81 897 93 905 122 1024 126V146H0Z" fill="url(#r)"/>
+<path d="M0 46L266 59 536 72 708 81 897 93 905 122 1024 126" fill="none" stroke="#22E5FF" stroke-width="2.5"/>
+<g fill="#9A8FC0" font-size="11" font-family="JetBrains Mono"><text x="4" y="32">Design 70.0 Wh</text><text x="760" y="112" fill="#FFC857">recalibration · 5 Sep</text><text x="880" y="142" fill="#22E5FF">Full charge 63.7 Wh</text><text x="0" y="158">Jan 2025</text><text x="266" y="158">Jul 2025</text><text x="536" y="158">Jan 2026</text><text x="802" y="158">Jul 2026</text></g>
+</svg>
+</section>
+<section class="c"><h2>RECENT USAGE · 3 DAYS</h2>
+<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0" role="img" aria-label="Last three days: battery, AC and suspended periods"><i style="width:18%;background:#22E5FF"></i><i style="width:30%;background:#3CF2B0"></i><i style="width:12%;background:#3A2A66"></i><i style="width:14%;background:#22E5FF"></i><i style="width:26%;background:#3CF2B0"></i></div>
+<p style="margin:6px 0 0;font-size:12px"><span class="a">On battery</span> · <span class="k">On AC</span> · <span class="g">Suspended</span></p>
+</section>
+<section class="c"><h2>USAGE HISTORY</h2>
+<table>
+<tr><th>Period</th><th>On battery</th><th>On AC</th></tr>
+<tr><td>22–29 Nov</td><td class="m">31 h 20 m</td><td class="m">96 h 10 m</td></tr>
+<tr><td>15–22 Nov</td><td class="m">28 h 05 m</td><td class="m">101 h 40 m</td></tr>
+<tr><td>8–15 Nov</td><td class="m">24 h 50 m</td><td class="m">99 h 15 m</td></tr>
+<tr><td>1–8 Nov</td><td class="m">33 h 10 m</td><td class="m">90 h 30 m</td></tr>
+</table>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

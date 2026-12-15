@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battery Details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}.k{color:#3CF2B0}.d{color:#FFC857}.v{color:#B79CFF}
+.t{display:inline-block;padding:1px 8px;border:1px solid;border-radius:99px;font-size:11px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #22E5FF;background:#1C1238;color:#22E5FF;font:600 14px Inter,sans-serif}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-top:1px solid #2A1D4D;text-align:left}th{font:600 11px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0;padding-top:14px}td:nth-child(2){font-family:'JetBrains Mono',monospace}
+.r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #2A1D4D}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#">Dashboard</a><a href="#" class="on">Details</a><a href="#">Analytics</a><a href="#">Reports</a><a href="#">Devices</a><a href="#">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:1fr 340px">
+<section class="c" style="grid-row:span 2"><h2>BATTERY 1 OF 1 · NC-3S1P-70</h2>
+<table>
+<tr><th colspan="4">IDENTITY</th></tr>
+<tr><td>Manufacturer</td><td>Nova Cells</td><td class="a">Common</td><td class="g">Battery class</td></tr>
+<tr><td>Chemistry</td><td>LION</td><td class="a">Common</td><td class="g">As reported</td></tr>
+<tr><td>Serial number</td><td>••••7A41</td><td class="d">Device-dependent</td><td class="g">Hashed</td></tr>
+<tr><td>Manufacture date</td><td class="d">Not reported by this battery</td><td class="d">Device-dependent</td><td class="g">—</td></tr>
+<tr><th colspan="4">CAPACITY</th></tr>
+<tr><td>Design</td><td>70.0 Wh</td><td class="a">Common</td><td class="g">Battery class</td></tr>
+<tr><td>Full charge</td><td>63.7 Wh</td><td class="a">Common</td><td class="g">Battery class</td></tr>
+<tr><td>Health</td><td class="k">91%</td><td class="v">Derived</td><td class="g">63.7 ÷ 70.0</td></tr>
+<tr><td>Cycle count</td><td class="d">Not reported by this battery</td><td class="d">Device-dependent</td><td class="g">—</td></tr>
+<tr><th colspan="4">ELECTRICAL AND THERMAL</th></tr>
+<tr><td>Voltage</td><td>11.82 V</td><td class="a">Common</td><td class="g">Battery class</td></tr>
+<tr><td>Power</td><td>−9.40 W</td><td class="a">Common</td><td class="g">Battery class</td></tr>
+<tr><td>Current</td><td>≈ 795 mA</td><td class="v">Derived</td><td class="g">9.4 W ÷ 11.82 V</td></tr>
+<tr><td>Temperature</td><td class="d">Not reported by this battery</td><td class="d">Device-dependent</td><td class="g">—</td></tr>
+</table>
+<p style="margin:14px 0 0"><span class="t k">Guaranteed</span> <span class="t a">Common</span> <span class="t d">Device-dependent</span> <span class="t v">Derived</span></p>
+</section>
+<section class="c"><h2>SOURCES AGREE · DESIGN CAPACITY</h2>
+<div class="r"><span>Battery class</span><span class="m">70.0 Wh</span></div>
+<div class="r"><span>WinRT report</span><span class="m">70.0 Wh</span></div>
+<div class="r"><span>powercfg report</span><span class="m">70.0 Wh</span></div>
+<p class="k" style="margin:8px 0 0">All within 2%, so no disagreement badge.</p>
+</section>
+<section class="c"><h2>PROVIDERS</h2>
+<div class="r"><span>Battery class</span><span class="k">OK</span></div>
+<div class="r"><span>WinRT</span><span class="k">OK</span></div>
+<div class="r"><span>Power status</span><span class="k">OK</span></div>
+<div class="r"><span>WMI</span><span class="d">Slow · 210 ms</span></div>
+<button class="btn" style="margin-top:12px;width:100%">Share device report…</button>
+<p class="g" style="margin:8px 0 0;font-size:12px">Public mode removes serials, names and paths before anything leaves the app.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+name: Device report
+description: Share a redacted device dossier so the project can support your laptop, battery or UPS
+title: "[Device] "
+labels: ["type:device-report", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public and effectively permanent. Create the dossier in **Public mode**, open the file and check it before you upload it.
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      description: A laptop model, or the make and model of the UPS
+    validations:
+      required: true
+  - type: input
+    id: windows_build
+    attributes:
+      label: Windows version and build
+      placeholder: Windows 11 24H2, build 26100
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - Laptop
+        - Desktop with a USB UPS
+        - Tablet or 2-in-1
+        - Peripheral (headset, controller, mouse)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: unusual
+    attributes:
+      label: What is unusual or wrong?
+      description: Missing values, odd numbers, charge limits, a replaced battery, and so on
+  - type: upload
+    id: dossier
+    attributes:
+      label: Dossier file (JSON)
+      description: Generated in Public mode and checked by you
+    validations:
+      required: true
+      accept: ".json"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I opened the file and it contains no serial numbers, names, paths or addresses
+          required: true
+        - label: I understand that this report is public and that the file is released under CC0 1.0
+          required: true

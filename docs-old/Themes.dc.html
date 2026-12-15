@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme Studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}.k{color:#3CF2B0}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #22E5FF;background:#1C1238;color:#22E5FF;font:600 14px Inter,sans-serif}
+.th{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;padding:0 12px;border-radius:10px;border:1px solid #2A1D4D;background:#140C26;color:#EDE7FF;font:600 14px Inter,sans-serif}.th.on{border-color:#22E5FF;background:#1C1238}.th i{width:36px;height:16px;border-radius:8px}
+.r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:6px 0;border-top:1px solid #2A1D4D}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid #9A8FC0;vertical-align:middle}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#">Dashboard</a><a href="#">Details</a><a href="#">Analytics</a><a href="#">Reports</a><a href="#">Devices</a><a href="#" class="on">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:230px 1fr 300px">
+<section class="c"><h2>THEMES</h2>
+<div style="display:grid;gap:8px">
+<button class="th on"><i style="background:linear-gradient(90deg,#22E5FF,#FF3EA5)"></i>Neon Tokyo</button>
+<button class="th"><i style="background:linear-gradient(90deg,#FFB000,#FFD060)"></i>Amber Terminal</button>
+<button class="th"><i style="background:linear-gradient(90deg,#FFB7D1,#7FA3FF)"></i>Sakura Night</button>
+<button class="th"><i style="background:linear-gradient(90deg,#3DFF8A,#FF8A00)"></i>Tactical Green</button>
+<button class="th"><i style="background:linear-gradient(90deg,#FF6A00,#B100FF)"></i>Midnight Synthwave</button>
+<button class="btn">Duplicate</button><button class="btn">Import .mtheme</button><button class="btn">Export .mtheme</button>
+</div>
+</section>
+<section class="c" style="display:grid;justify-items:center;align-content:start;gap:12px">
+<h2 style="justify-self:start">LIVE PREVIEW · NEON TOKYO (DRAFT)</h2>
+<div style="width:100%;background:#0B0714;border:1px solid #2A1D4D;border-radius:12px;padding:20px;display:flex;gap:20px;align-items:center">
+<svg width="190" height="190" viewBox="0 0 280 280" role="img" aria-label="Preview ring at 62 percent">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22E5FF"/><stop offset="1" stop-color="#FF3EA5"/></linearGradient><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<circle cx="140" cy="140" r="112" fill="none" stroke="#2A1D4D" stroke-width="16"/>
+<circle cx="140" cy="140" r="112" fill="none" stroke="url(#g)" stroke-width="16" stroke-dasharray="436 704" transform="rotate(-90 140 140)" filter="url(#f)" opacity=".8"/>
+<circle cx="140" cy="140" r="112" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="436 704" transform="rotate(-90 140 140)"/>
+<text x="140" y="156" text-anchor="middle" fill="#EDE7FF" style="font:600 64px Orbitron,sans-serif">62%</text>
+</svg>
+<div style="flex:1">
+<svg viewBox="0 0 260 90" width="100%" role="img" aria-label="Preview chart"><path d="M0 22H260M0 66H260" stroke="#2A1D4D"/><path d="M0 40L50 64 80 12H150L250 40" fill="none" stroke="#22E5FF" stroke-width="2.5"/><circle cx="250" cy="40" r="4" fill="#FF3EA5"/></svg>
+<p style="margin:8px 0 0"><span class="m a">≈ 4 h 12 m</span> <span class="g">· Health 91% · Excellent</span></p>
+</div>
+</div>
+<p class="g" style="margin:0">Edits apply live. The active theme changes only when you press Apply.</p>
+<button class="btn" style="background:#22E5FF;color:#0B0714">Apply theme</button>
+</section>
+<div style="display:grid;gap:16px;align-content:start">
+<section class="c"><h2>TOKENS</h2>
+<div class="r"><span>surface.base</span><span class="m"><i class="sw" style="background:#0B0714"></i> #0B0714</span></div>
+<div class="r"><span>text.primary</span><span class="m"><i class="sw" style="background:#EDE7FF"></i> #EDE7FF</span></div>
+<div class="r"><span>accent.primary</span><span class="m"><i class="sw" style="background:#22E5FF"></i> #22E5FF</span></div>
+<div class="r"><span>accent.secondary</span><span class="m"><i class="sw" style="background:#FF3EA5"></i> #FF3EA5</span></div>
+<div class="r"><span>Fonts</span><span class="g">Orbitron, Inter, JetBrains Mono</span></div>
+<label class="r"><span>Bloom</span><input type="range" min="0" max="100" value="35" style="accent-color:#22E5FF"></label>
+<label class="r"><span>Grain</span><input type="range" min="0" max="8" value="4" style="accent-color:#22E5FF"></label>
+<div class="r"><span>Scanlines</span><span class="g">Off</span></div>
+</section>
+<section class="c"><h2>LINTER</h2>
+<div class="r"><span>text.primary on base</span><span class="m k">16.6:1 ✓</span></div>
+<div class="r"><span>text.muted on base</span><span class="m k">6.7:1 ✓</span></div>
+<div class="r"><span>accent.primary on base</span><span class="m k">13.0:1 ✓</span></div>
+<div class="r"><span>accent.secondary on base</span><span class="m k">6.2:1 ✓</span></div>
+<div class="r"><span>Flicker above 3 Hz</span><span class="m k">None ✓</span></div>
+<div class="r"><span>Pack size</span><span class="m">1.2 MB of 5 MB</span></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

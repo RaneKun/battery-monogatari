@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="BannedSymbols.txt" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Monogatari.Core/Monogatari.Core.csproj" />
+    <Project Path="src/Monogatari.Diagnostics/Monogatari.Diagnostics.csproj" />
+    <Project Path="src/Monogatari.Probe/Monogatari.Probe.csproj" />
+    <Project Path="src/Monogatari.Providers.Windows/Monogatari.Providers.Windows.csproj" />
+    <Project Path="src/Monogatari.Reports/Monogatari.Reports.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Monogatari.Architecture.Tests/Monogatari.Architecture.Tests.csproj" />
+    <Project Path="tests/Monogatari.Core.Tests/Monogatari.Core.Tests.csproj" />
+  </Folder>
+</Solution>

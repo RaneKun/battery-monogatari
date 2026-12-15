@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Analytics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+.w{width:1280px;height:800px;background:#0B0714;color:#EDE7FF;font:14px/1.45 Inter,sans-serif;display:grid;grid-template:36px 1fr/176px 1fr;overflow:hidden}
+.tb{grid-column:1/3;background:#140C26;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.rl{background:#140C26;padding:10px 0}.rl a{display:block;padding:12px 22px;color:#9A8FC0;text-decoration:none}.rl .on{color:#22E5FF;background:#1C1238}
+.mn{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.c{background:#140C26;border:1px solid #2A1D4D;border-radius:14px;padding:16px}
+h2{margin:0 0 10px;font:600 12px Orbitron,sans-serif;letter-spacing:.14em;color:#9A8FC0}
+.m{font-family:'JetBrains Mono',monospace}.g{color:#9A8FC0}.a{color:#22E5FF}
+.t{display:inline-block;padding:1px 8px;border:1px solid;border-radius:99px;font-size:11px}
+.i{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:4px 0;border-top:1px solid #2A1D4D}.i a{color:#22E5FF;padding:10px 0}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px}.bars i{flex:1;background:linear-gradient(#3CF2B0,#22E5FF);border-radius:3px 3px 0 0}
+.hm{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.hm i{height:20px;border-radius:4px;background:#8B5CFF;opacity:.14}.hm i:nth-child(8n+3){opacity:.3}.hm i:nth-child(8n+6){opacity:.45}.hm i:nth-child(8n+8){opacity:.65}.hm i:nth-child(8n+7){opacity:1}
+</style>
+</helmet>
+<div class="w">
+<div class="tb"><span>BATTERY MONOGATARI</span><span aria-hidden="true">–  □  ×</span></div>
+<nav class="rl" aria-label="Main"><a href="#">Dashboard</a><a href="#">Details</a><a href="#" class="on">Analytics</a><a href="#">Reports</a><a href="#">Devices</a><a href="#">Themes</a><a href="#">Settings</a></nav>
+<main class="mn" style="grid-template-columns:1fr 1fr">
+<section class="c" style="grid-column:1/3"><h2>HEALTH EVOLUTION</h2>
+<svg viewBox="0 0 1024 232" width="100%" role="img" aria-label="Battery health from 96 percent in April 2026 to 91 percent now, with an estimated trend band to about 90 percent by February 2027">
+<path d="M0 20H1024M0 80H1024M0 140H1024" stroke="#2A1D4D"/>
+<path d="M0 20H1024" stroke="#9A8FC0" stroke-dasharray="6 6"/>
+<path d="M0 140H1024" stroke="#FFC857" stroke-dasharray="3 5"/>
+<path d="M716 74L1024 71V89Z" fill="#8B5CFF" fill-opacity=".3"/>
+<path d="M0 47L120 48 250 50 370 52 430 53 440 72 520 72" fill="none" stroke="#B79CFF" stroke-width="2.5"/>
+<path d="M520 72L620 73 716 74" fill="none" stroke="#22E5FF" stroke-width="2.5"/>
+<path d="M716 74L1024 80" stroke="#B79CFF" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M716 20V204" stroke="#FF3EA5"/><circle cx="716" cy="74" r="5" fill="#FF3EA5"/>
+<g fill="#9A8FC0" font-size="11" font-family="JetBrains Mono">
+<text x="4" y="14">100% design</text><text x="4" y="156" fill="#FFC857">80% end-of-life guide (Microsoft)</text>
+<text x="446" y="100">recalibration step · 5 Sep</text><text x="722" y="40" fill="#FF3EA5">now · 91%</text>
+<text x="780" y="112" fill="#B79CFF">Estimated trend · about 90% by Feb 2027 (band 88–92%)</text>
+<text x="0" y="226">Apr 2026</text><text x="114" y="226">Jun</text><text x="318" y="226">Aug</text><text x="523" y="226">Oct</text><text x="935" y="226">Feb 2027</text>
+</g>
+</svg>
+<p class="g" style="margin:4px 0 0">Full-charge capacity moved from 66.9 Wh to 63.7 Wh in 214 days. <span style="color:#B79CFF">Violet</span> is imported from the Windows report, <span class="a">cyan</span> is observed by the collector.</p>
+</section>
+<section class="c"><h2>CHARGING ENERGY · 14 DAYS</h2>
+<div class="bars" role="img" aria-label="Energy charged per day over the last 14 days"><i style="height:62%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:68%"></i><i style="height:50%"></i></div>
+<p class="g" style="margin:6px 0 0;font-size:12px">One bar per day · 2.4 charging sessions a day on average</p>
+</section>
+<section class="c"><h2>USAGE HEATMAP</h2>
+<div class="hm" role="img" aria-label="Discharge energy by weekday and three-hour block; evenings use the most">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<p class="g" style="margin:6px 0 0;font-size:12px">Rows Mon to Sun · 3-hour columns from 00:00 · brighter means more energy used</p>
+</section>
+<section class="c" style="grid-column:1/3"><h2>INSIGHTS</h2>
+<div class="i"><span class="m a">I-09</span><span>The capacity reading changed by 3.1% on 5 Sep, typical of a recalibration.</span><a href="#">Evidence</a></div>
+<div class="i"><span class="m a">I-05</span><span>3 heavy-load sessions (28 W or more for 10+ min) this week.</span><a href="#">Evidence</a></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
