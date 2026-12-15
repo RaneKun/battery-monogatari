@@ -24,7 +24,7 @@
   <ItemGroup Label="Applied to every project">
     <GlobalPackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
     <GlobalPackageReference Include="Meziantou.Analyzer" Version="3.0.344" PrivateAssets="all" />
-    <GlobalPackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="3.3.4" PrivateAssets="all" />
-    <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="17.14.15" PrivateAssets="all" />
+    <GlobalPackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>
