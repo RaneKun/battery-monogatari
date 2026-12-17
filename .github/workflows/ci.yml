@@ -51,10 +51,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      # C0: the Probe stands in for the app until Monogatari.App exists (Handbook section 5.1).
+      # C0: the Probe stands in for the app until Monogatari.App exists.
+      # Restore without -r so the existing lockfiles remain compatible.
       - name: Build the Probe for win-arm64
         run: |
-          dotnet restore src/Monogatari.Probe/Monogatari.Probe.csproj -r win-arm64 --locked-mode -p:ContinuousIntegrationBuild=true
+          dotnet restore src/Monogatari.Probe/Monogatari.Probe.csproj --locked-mode -p:ContinuousIntegrationBuild=true
           dotnet build src/Monogatari.Probe/Monogatari.Probe.csproj -c Release -r win-arm64 --no-restore -p:ContinuousIntegrationBuild=true
 
   fixtures-scan:
