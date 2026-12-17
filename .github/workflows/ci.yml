@@ -52,9 +52,12 @@ jobs:
         with:
           global-json-file: global.json
       # C0: the Probe stands in for the app until Monogatari.App exists (Handbook section 5.1).
+      # Restore WITHOUT -r. A restore with -r replaces the project's RuntimeIdentifiers list with that one
+      # identifier, so it can never match a lock file written by a plain restore (NU1004). The identifier
+      # is applied at build time instead (Handbook section 5.7).
       - name: Build the Probe for win-arm64
         run: |
-          dotnet restore src/Monogatari.Probe/Monogatari.Probe.csproj -r win-arm64 --locked-mode -p:ContinuousIntegrationBuild=true
+          dotnet restore src/Monogatari.Probe/Monogatari.Probe.csproj --locked-mode -p:ContinuousIntegrationBuild=true
           dotnet build src/Monogatari.Probe/Monogatari.Probe.csproj -c Release -r win-arm64 --no-restore -p:ContinuousIntegrationBuild=true
 
   fixtures-scan:

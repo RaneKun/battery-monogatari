@@ -458,7 +458,7 @@ App:
 </Project>
 ```
 
-Listing both runtime identifiers lets the lock file cover x64 and ARM64, so locked restore works for either build.
+Listing both runtime identifiers makes restore fetch the apphost and runtime packs for both targets and records both in the lock file. Restore without `-r` and apply the identifier at build or publish time (§5.7). A restore with `-r` cannot match this lock file.
 
 ## 4. Package list
 
@@ -561,13 +561,14 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      # Restore without -r (section 5.7). The identifier is applied at build time.
       - name: Build the app for win-arm64
         run: |
-          dotnet restore src/Monogatari.App/Monogatari.App.csproj -r win-arm64 --locked-mode -p:ContinuousIntegrationBuild=true
+          dotnet restore src/Monogatari.App/Monogatari.App.csproj --locked-mode -p:ContinuousIntegrationBuild=true
           dotnet build src/Monogatari.App/Monogatari.App.csproj -c Release -r win-arm64 --no-restore -p:ContinuousIntegrationBuild=true
 ```
 
-Notes. `fetch-depth: 0` lets MinVer read tags. Passing `ContinuousIntegrationBuild` to restore as well as build makes the vulnerability warnings fail the job. `--report-xunit-trx` is the xunit.v3 switch named in its release notes \[S5\]; if the runner rejects it, drop the flag and keep the console output. Before C0 ends, confirm `dotnet test --solution` works on your solution \[S7\]. C0 variant (revision 3): until `Monogatari.App` exists, `build-arm64` builds `src/Monogatari.Probe` for `win-arm64`, and the `fixtures-scan` job from §5.8 is part of `ci.yml` from the start.
+Notes. `fetch-depth: 0` lets MinVer read tags. Passing `ContinuousIntegrationBuild` to restore as well as build makes the vulnerability warnings fail the job. `--report-xunit-trx` is the xunit.v3 switch named in its release notes \[S5\]; if the runner rejects it, drop the flag and keep the console output. Before C0 ends, confirm `dotnet test --solution` works on your solution \[S7\]. C0 variant (revision 3): until `Monogatari.App` exists, `build-arm64` builds `src/Monogatari.Probe` for `win-arm64`, and the `fixtures-scan` job from §5.8 is part of `ci.yml` from the start. Revision 4 (17 Dec 2026): the first run on GitHub showed that `dotnet restore -r win-arm64 --locked-mode` fails with NU1004, so the `build-arm64` restore no longer passes `-r`.
 
 ### 5.2 `.github/workflows/codeql.yml`
 
@@ -620,6 +621,8 @@ jobs:
         with:
           fail-on-severity: high
 ```
+
+This check calls GitHub’s dependency-graph compare endpoint, which answers 403 for a private repository without GitHub Advanced Security and for forks \[S21\]. It needs the repository to be public and the dependency graph to be switched on (Settings, Advanced Security).
 
 ### 5.4 `.github/dependabot.yml`
 
@@ -713,6 +716,8 @@ Three jobs on a schedule: a mutation run over `samples/reports` and the theme fi
 - Workflows get `contents: read` by default; only `release.yml` gets write access.
 - `build/scripts/bootstrap.ps1` runs the same sequence locally: `dotnet --info`, restore, format check, build, test.
 - Keep jobs under 30 minutes and cancel superseded runs, as above, so outside contributors get quick feedback.
+- Lock files and runtime identifiers. Restore is always plain: `dotnet restore --locked-mode`, never with `-r`. A restore with `-r` replaces the project's `RuntimeIdentifiers` list with that single identifier, so it can never match a lock file that a plain restore wrote (NU1004) \[S20\]. Apply the identifier at build time with `--no-restore`. Regenerate lock files with `dotnet restore --force-evaluate` and commit them in the same pull request as the change that needs them. `ContinuousIntegrationBuild` alone does not switch locked mode on, so a restore with `-r` and without `--locked-mode` silently rewrites the lock files in the working tree.
+- Dependency review needs a public repository (or Advanced Security) and the dependency graph switched on. Without them the `review` check fails with a 403 \[S21\].
 
 ### 5.8 Public-repository additions
 
@@ -884,7 +889,7 @@ The latest minor release gets features and fixes. The previous minor gets securi
 
 ## 10. Day-0 checklist
 
-1. Create `battery-monogatari` under the `RaneKun` account as a public repository and apply the settings in §2.1, with Issues, Discussions and private vulnerability reporting switched on.
+1. Create `battery-monogatari` under the `RaneKun` account as a public repository and apply the settings in §2.1, with Issues, Discussions and private vulnerability reporting switched on. Check Settings, Advanced Security: the dependency graph must be on or the `review` check fails.
 2. Add the files from §3: `global.json`, `nuget.config`, `.editorconfig`, `.gitattributes`, `.gitignore`, `BannedSymbols.txt` and the three `Directory.*` files.
 3. Run `dotnet new sln` (it creates `Monogatari.slnx` \[S6\]). Create `Monogatari.Core` and `Monogatari.Architecture.Tests` from the templates in §3.9 and commit.
 4. Add the workflows from §5, make `build-test` pass, then switch on branch protection.
@@ -1090,3 +1095,8 @@ Added in revision 2:
 Added in revision 3 (15 Dec 2026):
 
 - &#91;S19\] Roslyn issue 41640, the link in the compiler’s own `EnableGenerateDocumentationFile` message — https://github.com/dotnet/roslyn/issues/41640
+
+Added in revision 4 (17 Dec 2026):
+
+- &#91;S20\] NuGet error NU1004, the packages lock file is inconsistent with the project dependencies — https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1004
+- &#91;S21\] GitHub REST API, get a diff of the dependencies between commits (403 for private repositories without Advanced Security, and for forks) — https://docs.github.com/en/rest/dependency-graph/dependency-review
