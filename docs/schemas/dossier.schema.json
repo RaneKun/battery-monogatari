@@ -1,0 +1,888 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Battery Monogatari device dossier",
+  "description": "A device dossier written by Monogatari.Probe. Schema version 0.1 is unstable: any 0.x release may change it. Only Public-profile dossiers validate; a local-full dossier never does.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "runId",
+    "generator",
+    "run",
+    "environment",
+    "sources",
+    "devices",
+    "observations",
+    "reports",
+    "summary",
+    "redaction"
+  ],
+  "properties": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "monogatari.dossier"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^0\\.1\\.[0-9]+$"
+        }
+      }
+    },
+    "synthetic": {
+      "const": true,
+      "description": "Present only in sample files that were written by hand, not by a Probe run on real hardware."
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "Random per run. Not derived from the machine, and deliberately not a GUID."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "runtime",
+        "processArchitecture"
+      ],
+      "properties": {
+        "tool": {
+          "const": "Monogatari.Probe"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+.][0-9A-Za-z.-]+)?$"
+        },
+        "runtime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "processArchitecture": {
+          "$ref": "#/$defs/architecture"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startedAt",
+        "durationMs",
+        "options",
+        "token"
+      ],
+      "properties": {
+        "startedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "Shifted by one random offset per file."
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "samples",
+            "intervalMs",
+            "powercfg"
+          ],
+          "properties": {
+            "samples": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "intervalMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "powercfg": {
+              "type": "boolean"
+            }
+          }
+        },
+        "token": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "elevated",
+            "elevationType"
+          ],
+          "properties": {
+            "elevated": {
+              "type": "boolean"
+            },
+            "elevationType": {
+              "enum": [
+                "default",
+                "full",
+                "limited"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "uiLanguage",
+        "platformRole",
+        "device",
+        "power"
+      ],
+      "properties": {
+        "os": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "family",
+            "build",
+            "revision",
+            "architecture"
+          ],
+          "properties": {
+            "family": {
+              "const": "Windows"
+            },
+            "build": {
+              "type": "integer",
+              "minimum": 10240
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "architecture": {
+              "$ref": "#/$defs/architecture"
+            }
+          }
+        },
+        "uiLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "platformRole": {
+          "enum": [
+            "unspecified",
+            "desktop",
+            "mobile",
+            "workstation",
+            "enterpriseServer",
+            "sohoServer",
+            "appliancePc",
+            "performanceServer",
+            "slate",
+            null
+          ]
+        },
+        "device": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manufacturer",
+            "model"
+          ],
+          "properties": {
+            "manufacturer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            }
+          }
+        },
+        "power": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "modernStandby",
+            "lidPresent",
+            "batteriesPresent"
+          ],
+          "properties": {
+            "modernStandby": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "lidPresent": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "batteriesPresent": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/device"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "reports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "powercfg"
+      ],
+      "properties": {
+        "powercfg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempted",
+            "outcome"
+          ],
+          "properties": {
+            "attempted": {
+              "type": "boolean"
+            },
+            "outcome": {
+              "enum": [
+                "succeeded",
+                "failed",
+                "timedOut",
+                "skipped"
+              ]
+            },
+            "exitCode": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "durationMs": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "xml": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "sizeBytes",
+                "embedded"
+              ],
+              "properties": {
+                "sizeBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "embedded": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 700000,
+                  "description": "The scrubbed report. Present only when embedded is true."
+                }
+              }
+            },
+            "html": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "sizeBytes"
+              ],
+              "properties": {
+                "sizeBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batteriesFound",
+        "fieldAvailability"
+      ],
+      "properties": {
+        "batteriesFound": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fieldAvailability": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "batteryPresent",
+              "capabilities",
+              "capacityUnit",
+              "technology",
+              "chemistry",
+              "manufacturer",
+              "deviceName",
+              "manufactureDate",
+              "uniqueId",
+              "serialNumber",
+              "designCapacity",
+              "fullChargeCapacity",
+              "remainingCapacity",
+              "defaultAlert1",
+              "defaultAlert2",
+              "criticalBias",
+              "cycleCount",
+              "powerState",
+              "acOnline",
+              "voltage",
+              "rate",
+              "temperature",
+              "estimatedRuntime",
+              "chargePercent",
+              "batteryFlag",
+              "batterySaver",
+              "reportedStatus"
+            ]
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/sourceId"
+            },
+            "uniqueItems": true
+          },
+          "description": "For each field, the sources that returned an Available value."
+        }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "rulesVersion",
+        "timeShift",
+        "ledger",
+        "canary"
+      ],
+      "properties": {
+        "profile": {
+          "const": "public"
+        },
+        "rulesVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeShift": {
+          "type": "boolean"
+        },
+        "ledger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "count"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^R-[0-9]{2}$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "canary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "checked",
+            "hits"
+          ],
+          "properties": {
+            "checked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "hits": {
+              "const": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "architecture": {
+      "enum": [
+        "x64",
+        "arm64",
+        "x86"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,32}$"
+    },
+    "availability": {
+      "enum": [
+        "Available",
+        "NotReported",
+        "Unsupported",
+        "Failed",
+        "Stale"
+      ]
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9.-]{1,64}$"
+        },
+        "field": {
+          "enum": [
+            "batteryPresent",
+            "capabilities",
+            "capacityUnit",
+            "technology",
+            "chemistry",
+            "manufacturer",
+            "deviceName",
+            "manufactureDate",
+            "uniqueId",
+            "serialNumber",
+            "designCapacity",
+            "fullChargeCapacity",
+            "remainingCapacity",
+            "defaultAlert1",
+            "defaultAlert2",
+            "criticalBias",
+            "cycleCount",
+            "powerState",
+            "acOnline",
+            "voltage",
+            "rate",
+            "temperature",
+            "estimatedRuntime",
+            "chargePercent",
+            "batteryFlag",
+            "batterySaver",
+            "reportedStatus"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "durationMs",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "kind": {
+          "enum": [
+            "BatteryClass",
+            "WinRt",
+            "PowerStatus",
+            "Wmi",
+            "Smbios",
+            "ReportSnapshot",
+            "Derived",
+            "Peripheral"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "noDevices",
+            "unsupported",
+            "accessDenied",
+            "failed",
+            "timedOut",
+            "skipped"
+          ]
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          }
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "class",
+        "hardwareId",
+        "seenBy"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^d[0-9]{1,2}$"
+        },
+        "class": {
+          "enum": [
+            "systemBattery",
+            "ups",
+            "aggregate",
+            "unknown"
+          ]
+        },
+        "hardwareId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9_&.-]+(\\\\[A-Za-z0-9_&.-]+)?$",
+          "description": "Enumerator and device ID. The instance part is always dropped."
+        },
+        "seenBy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api",
+        "outcome",
+        "elapsedUs"
+      ],
+      "properties": {
+        "api": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.]{1,64}$"
+        },
+        "level": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9]{1,48}$"
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "notSupported",
+            "accessDenied",
+            "deviceGone",
+            "timeout",
+            "failed"
+          ]
+        },
+        "nativeError": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "elapsedUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rawHex": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})*$",
+          "maxLength": 8192,
+          "description": "The output buffer as returned. Bytes of removed fields are zero."
+        }
+      }
+    },
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "availability"
+      ],
+      "properties": {
+        "availability": {
+          "$ref": "#/$defs/availability"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              }
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unitsAmbiguous",
+              "implausibleValue",
+              "relativeUnits"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "detail": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./ :()+,-]{0,120}$"
+        },
+        "call": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "redacted": {
+          "type": "string",
+          "pattern": "^R-[0-9]{2}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "Available"
+              }
+            },
+            "required": [
+              "availability"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "redacted"
+                ]
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "device",
+        "sample",
+        "tMs",
+        "calls",
+        "fields"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "device": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^d[0-9]{1,2}$"
+        },
+        "sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "fields": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "batteryPresent",
+              "capabilities",
+              "capacityUnit",
+              "technology",
+              "chemistry",
+              "manufacturer",
+              "deviceName",
+              "manufactureDate",
+              "uniqueId",
+              "serialNumber",
+              "designCapacity",
+              "fullChargeCapacity",
+              "remainingCapacity",
+              "defaultAlert1",
+              "defaultAlert2",
+              "criticalBias",
+              "cycleCount",
+              "powerState",
+              "acOnline",
+              "voltage",
+              "rate",
+              "temperature",
+              "estimatedRuntime",
+              "chargePercent",
+              "batteryFlag",
+              "batterySaver",
+              "reportedStatus"
+            ]
+          },
+          "properties": {
+            "manufactureDate": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/reading"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                    }
+                  }
+                }
+              ]
+            },
+            "uniqueId": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/reading"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  "description": "Identifier fields never carry a value in a Public dossier."
+                }
+              ]
+            },
+            "serialNumber": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/reading"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  "description": "Identifier fields never carry a value in a Public dossier."
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/reading"
+          }
+        }
+      }
+    }
+  }
+}

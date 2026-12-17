@@ -1,0 +1,244 @@
+{
+  "schema": {
+    "name": "monogatari.dossier",
+    "version": "0.1.0"
+  },
+  "synthetic": true,
+  "runId": "2d8e41b7a09c5f13",
+  "generator": {
+    "tool": "Monogatari.Probe",
+    "version": "0.0.1",
+    "runtime": ".NET 10.0.16",
+    "processArchitecture": "x64"
+  },
+  "run": {
+    "startedAt": "2025-06-18T20:02:07Z",
+    "durationMs": 131,
+    "options": {
+      "samples": 1,
+      "intervalMs": 0,
+      "powercfg": false
+    },
+    "token": {
+      "elevated": false,
+      "elevationType": "default"
+    }
+  },
+  "environment": {
+    "os": {
+      "family": "Windows",
+      "build": 26200,
+      "revision": 4,
+      "architecture": "x64"
+    },
+    "uiLanguage": "en-GB",
+    "platformRole": "desktop",
+    "device": {
+      "manufacturer": null,
+      "model": null
+    },
+    "power": {
+      "modernStandby": false,
+      "lidPresent": false,
+      "batteriesPresent": false
+    }
+  },
+  "sources": [
+    {
+      "id": "power-status",
+      "kind": "PowerStatus",
+      "status": "ok",
+      "durationMs": 1,
+      "notes": []
+    },
+    {
+      "id": "battery-class",
+      "kind": "BatteryClass",
+      "status": "noDevices",
+      "durationMs": 6,
+      "notes": [
+        {
+          "code": "battery-class.no-interfaces"
+        }
+      ]
+    },
+    {
+      "id": "winrt-battery",
+      "kind": "WinRt",
+      "status": "ok",
+      "durationMs": 9,
+      "notes": []
+    },
+    {
+      "id": "powercfg-report",
+      "kind": "ReportSnapshot",
+      "status": "skipped",
+      "durationMs": 0,
+      "notes": [
+        {
+          "code": "powercfg-report.skipped-by-option"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "ref": "d0",
+      "class": "aggregate",
+      "hardwareId": null,
+      "seenBy": [
+        "winrt-battery"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "source": "power-status",
+      "device": null,
+      "sample": 0,
+      "tMs": 2,
+      "calls": [
+        {
+          "api": "GetSystemPowerStatus",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 11
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": false,
+          "detail": "GetSystemPowerStatus/BatteryFlag",
+          "call": 0
+        },
+        "acOnline": {
+          "availability": "Available",
+          "value": true,
+          "detail": "GetSystemPowerStatus/ACLineStatus",
+          "call": 0
+        },
+        "estimatedRuntime": {
+          "availability": "NotReported",
+          "detail": "GetSystemPowerStatus/BatteryLifeTime",
+          "call": 0
+        },
+        "chargePercent": {
+          "availability": "NotReported",
+          "detail": "GetSystemPowerStatus/BatteryLifePercent",
+          "call": 0
+        },
+        "batteryFlag": {
+          "availability": "Available",
+          "value": [
+            "noBattery"
+          ],
+          "detail": "GetSystemPowerStatus/BatteryFlag",
+          "call": 0
+        },
+        "batterySaver": {
+          "availability": "Available",
+          "value": false,
+          "detail": "GetSystemPowerStatus/SystemStatusFlag",
+          "call": 0
+        }
+      }
+    },
+    {
+      "source": "winrt-battery",
+      "device": "d0",
+      "sample": 0,
+      "tMs": 19,
+      "calls": [
+        {
+          "api": "Battery.AggregateBattery.GetReport",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 590
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": false,
+          "detail": "BatteryReport.Status",
+          "call": 0
+        },
+        "designCapacity": {
+          "availability": "NotReported",
+          "detail": "BatteryReport.DesignCapacityInMilliwattHours",
+          "call": 0
+        },
+        "fullChargeCapacity": {
+          "availability": "NotReported",
+          "detail": "BatteryReport.FullChargeCapacityInMilliwattHours",
+          "call": 0
+        },
+        "remainingCapacity": {
+          "availability": "NotReported",
+          "detail": "BatteryReport.RemainingCapacityInMilliwattHours",
+          "call": 0
+        },
+        "rate": {
+          "availability": "NotReported",
+          "detail": "BatteryReport.ChargeRateInMilliwatts",
+          "call": 0
+        },
+        "reportedStatus": {
+          "availability": "Available",
+          "value": "notPresent",
+          "detail": "BatteryReport.Status",
+          "call": 0
+        }
+      }
+    }
+  ],
+  "reports": {
+    "powercfg": {
+      "attempted": false,
+      "outcome": "skipped",
+      "exitCode": null,
+      "durationMs": null,
+      "xml": null,
+      "html": null
+    }
+  },
+  "summary": {
+    "batteriesFound": 0,
+    "fieldAvailability": {
+      "batteryPresent": [
+        "power-status",
+        "winrt-battery"
+      ],
+      "acOnline": [
+        "power-status"
+      ],
+      "batteryFlag": [
+        "power-status"
+      ],
+      "batterySaver": [
+        "power-status"
+      ],
+      "reportedStatus": [
+        "winrt-battery"
+      ]
+    }
+  },
+  "redaction": {
+    "profile": "public",
+    "rulesVersion": 1,
+    "timeShift": true,
+    "ledger": [
+      {
+        "rule": "R-08",
+        "count": 1
+      }
+    ],
+    "canary": {
+      "checked": 5,
+      "hits": 0
+    }
+  }
+}

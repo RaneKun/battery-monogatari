@@ -1,0 +1,641 @@
+{
+  "schema": {
+    "name": "monogatari.dossier",
+    "version": "0.1.0"
+  },
+  "synthetic": true,
+  "runId": "7f3a9c1e5b2d4086",
+  "generator": {
+    "tool": "Monogatari.Probe",
+    "version": "0.0.1",
+    "runtime": ".NET 10.0.16",
+    "processArchitecture": "x64"
+  },
+  "run": {
+    "startedAt": "2025-03-04T10:15:22Z",
+    "durationMs": 2410,
+    "options": {
+      "samples": 1,
+      "intervalMs": 0,
+      "powercfg": true
+    },
+    "token": {
+      "elevated": false,
+      "elevationType": "default"
+    }
+  },
+  "environment": {
+    "os": {
+      "family": "Windows",
+      "build": 26200,
+      "revision": 4,
+      "architecture": "x64"
+    },
+    "uiLanguage": "en-US",
+    "platformRole": "mobile",
+    "device": {
+      "manufacturer": "Example Devices Ltd",
+      "model": "Example Laptop 14"
+    },
+    "power": {
+      "modernStandby": true,
+      "lidPresent": true,
+      "batteriesPresent": true
+    }
+  },
+  "sources": [
+    {
+      "id": "power-status",
+      "kind": "PowerStatus",
+      "status": "ok",
+      "durationMs": 1,
+      "notes": []
+    },
+    {
+      "id": "battery-class",
+      "kind": "BatteryClass",
+      "status": "ok",
+      "durationMs": 38,
+      "notes": [
+        {
+          "code": "battery-class.access.read-write"
+        }
+      ]
+    },
+    {
+      "id": "winrt-battery",
+      "kind": "WinRt",
+      "status": "ok",
+      "durationMs": 12,
+      "notes": []
+    },
+    {
+      "id": "powercfg-report",
+      "kind": "ReportSnapshot",
+      "status": "ok",
+      "durationMs": 2310,
+      "notes": []
+    }
+  ],
+  "devices": [
+    {
+      "ref": "d0",
+      "class": "systemBattery",
+      "hardwareId": "ACPI\\PNP0C0A",
+      "seenBy": [
+        "battery-class",
+        "winrt-battery"
+      ]
+    },
+    {
+      "ref": "d1",
+      "class": "aggregate",
+      "hardwareId": null,
+      "seenBy": [
+        "winrt-battery"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "source": "power-status",
+      "device": null,
+      "sample": 0,
+      "tMs": 3,
+      "calls": [
+        {
+          "api": "GetSystemPowerStatus",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 14
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": true,
+          "detail": "GetSystemPowerStatus/BatteryFlag",
+          "call": 0
+        },
+        "acOnline": {
+          "availability": "Available",
+          "value": false,
+          "detail": "GetSystemPowerStatus/ACLineStatus",
+          "call": 0
+        },
+        "estimatedRuntime": {
+          "availability": "Available",
+          "value": 15120,
+          "unit": "s",
+          "detail": "GetSystemPowerStatus/BatteryLifeTime",
+          "call": 0
+        },
+        "chargePercent": {
+          "availability": "Available",
+          "value": 65,
+          "unit": "%",
+          "detail": "GetSystemPowerStatus/BatteryLifePercent",
+          "call": 0
+        },
+        "batteryFlag": {
+          "availability": "Available",
+          "value": [],
+          "detail": "GetSystemPowerStatus/BatteryFlag",
+          "call": 0
+        },
+        "batterySaver": {
+          "availability": "Available",
+          "value": false,
+          "detail": "GetSystemPowerStatus/SystemStatusFlag",
+          "call": 0
+        }
+      }
+    },
+    {
+      "source": "battery-class",
+      "device": "d0",
+      "sample": 0,
+      "tMs": 41,
+      "calls": [
+        {
+          "api": "IOCTL_BATTERY_QUERY_TAG",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 95,
+          "rawHex": "01000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryInformation",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 118,
+          "rawHex": "00000080010000004c494f4e70110100d4f80000710c0000e218000000000000d6000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryTemperature",
+          "outcome": "notSupported",
+          "nativeError": 1,
+          "elapsedUs": 61
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryEstimatedTime",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 88,
+          "rawHex": "2a3b0000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryDeviceName",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 102,
+          "rawHex": "4e0043002d0033005300310050002d00370030000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryManufactureDate",
+          "outcome": "notSupported",
+          "nativeError": 1,
+          "elapsedUs": 57
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryManufactureName",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 99,
+          "rawHex": "4e006f00760061002000430065006c006c0073000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatteryUniqueId",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 104,
+          "rawHex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_INFORMATION",
+          "level": "BatterySerialNumber",
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 97,
+          "rawHex": "0000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "api": "IOCTL_BATTERY_QUERY_STATUS",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 91,
+          "rawHex": "020000000ea1000088310000b8d9ffff"
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": true,
+          "detail": "IOCTL_BATTERY_QUERY_TAG",
+          "call": 0
+        },
+        "capabilities": {
+          "availability": "Available",
+          "value": [
+            "systemBattery"
+          ],
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "capacityUnit": {
+          "availability": "Available",
+          "value": "mWh",
+          "detail": "derived from capabilities",
+          "call": 1
+        },
+        "technology": {
+          "availability": "Available",
+          "value": "rechargeable",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "chemistry": {
+          "availability": "Available",
+          "value": "LION",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "manufacturer": {
+          "availability": "Available",
+          "value": "Nova Cells",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryManufactureName",
+          "call": 6
+        },
+        "deviceName": {
+          "availability": "Available",
+          "value": "NC-3S1P-70",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryDeviceName",
+          "call": 4
+        },
+        "manufactureDate": {
+          "availability": "NotReported",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryManufactureDate",
+          "call": 5
+        },
+        "uniqueId": {
+          "availability": "Available",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryUniqueId",
+          "call": 7,
+          "redacted": "R-02"
+        },
+        "serialNumber": {
+          "availability": "Available",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatterySerialNumber",
+          "call": 8,
+          "redacted": "R-01"
+        },
+        "designCapacity": {
+          "availability": "Available",
+          "value": 70000,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "fullChargeCapacity": {
+          "availability": "Available",
+          "value": 63700,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "remainingCapacity": {
+          "availability": "Available",
+          "value": 41230,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_STATUS",
+          "call": 9
+        },
+        "defaultAlert1": {
+          "availability": "Available",
+          "value": 3185,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "defaultAlert2": {
+          "availability": "Available",
+          "value": 6370,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "criticalBias": {
+          "availability": "Available",
+          "value": 0,
+          "unit": "mWh",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "cycleCount": {
+          "availability": "Available",
+          "value": 214,
+          "unit": "cycles",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryInformation",
+          "call": 1
+        },
+        "powerState": {
+          "availability": "Available",
+          "value": [
+            "discharging"
+          ],
+          "detail": "IOCTL_BATTERY_QUERY_STATUS",
+          "call": 9
+        },
+        "voltage": {
+          "availability": "Available",
+          "value": 12680,
+          "unit": "mV",
+          "detail": "IOCTL_BATTERY_QUERY_STATUS",
+          "call": 9
+        },
+        "rate": {
+          "availability": "Available",
+          "value": -9800,
+          "unit": "mW",
+          "detail": "IOCTL_BATTERY_QUERY_STATUS",
+          "call": 9
+        },
+        "temperature": {
+          "availability": "NotReported",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryTemperature",
+          "call": 2
+        },
+        "estimatedRuntime": {
+          "availability": "Available",
+          "value": 15146,
+          "unit": "s",
+          "detail": "IOCTL_BATTERY_QUERY_INFORMATION/BatteryEstimatedTime",
+          "call": 3
+        }
+      }
+    },
+    {
+      "source": "winrt-battery",
+      "device": "d0",
+      "sample": 0,
+      "tMs": 58,
+      "calls": [
+        {
+          "api": "Battery.GetReport",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 702
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": true,
+          "detail": "BatteryReport.Status",
+          "call": 0
+        },
+        "designCapacity": {
+          "availability": "Available",
+          "value": 70000,
+          "unit": "mWh",
+          "detail": "BatteryReport.DesignCapacityInMilliwattHours",
+          "call": 0
+        },
+        "fullChargeCapacity": {
+          "availability": "Available",
+          "value": 63700,
+          "unit": "mWh",
+          "detail": "BatteryReport.FullChargeCapacityInMilliwattHours",
+          "call": 0
+        },
+        "remainingCapacity": {
+          "availability": "Available",
+          "value": 41230,
+          "unit": "mWh",
+          "detail": "BatteryReport.RemainingCapacityInMilliwattHours",
+          "call": 0
+        },
+        "cycleCount": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
+        },
+        "voltage": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
+        },
+        "rate": {
+          "availability": "Available",
+          "value": -9800,
+          "unit": "mW",
+          "detail": "BatteryReport.ChargeRateInMilliwatts",
+          "call": 0
+        },
+        "temperature": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
+        },
+        "reportedStatus": {
+          "availability": "Available",
+          "value": "discharging",
+          "detail": "BatteryReport.Status",
+          "call": 0
+        }
+      }
+    },
+    {
+      "source": "winrt-battery",
+      "device": "d1",
+      "sample": 0,
+      "tMs": 61,
+      "calls": [
+        {
+          "api": "Battery.AggregateBattery.GetReport",
+          "level": null,
+          "outcome": "succeeded",
+          "nativeError": null,
+          "elapsedUs": 655
+        }
+      ],
+      "fields": {
+        "batteryPresent": {
+          "availability": "Available",
+          "value": true,
+          "detail": "BatteryReport.Status",
+          "call": 0
+        },
+        "designCapacity": {
+          "availability": "Available",
+          "value": 70000,
+          "unit": "mWh",
+          "detail": "BatteryReport.DesignCapacityInMilliwattHours",
+          "call": 0
+        },
+        "fullChargeCapacity": {
+          "availability": "Available",
+          "value": 63700,
+          "unit": "mWh",
+          "detail": "BatteryReport.FullChargeCapacityInMilliwattHours",
+          "call": 0
+        },
+        "remainingCapacity": {
+          "availability": "Available",
+          "value": 41230,
+          "unit": "mWh",
+          "detail": "BatteryReport.RemainingCapacityInMilliwattHours",
+          "call": 0
+        },
+        "rate": {
+          "availability": "Available",
+          "value": -9800,
+          "unit": "mW",
+          "detail": "BatteryReport.ChargeRateInMilliwatts",
+          "call": 0
+        },
+        "reportedStatus": {
+          "availability": "Available",
+          "value": "discharging",
+          "detail": "BatteryReport.Status",
+          "call": 0
+        }
+      }
+    }
+  ],
+  "reports": {
+    "powercfg": {
+      "attempted": true,
+      "outcome": "succeeded",
+      "exitCode": 0,
+      "durationMs": 2310,
+      "xml": {
+        "sizeBytes": 48211,
+        "embedded": false
+      },
+      "html": null
+    }
+  },
+  "summary": {
+    "batteriesFound": 1,
+    "fieldAvailability": {
+      "batteryPresent": [
+        "power-status",
+        "battery-class",
+        "winrt-battery"
+      ],
+      "capabilities": [
+        "battery-class"
+      ],
+      "capacityUnit": [
+        "battery-class"
+      ],
+      "technology": [
+        "battery-class"
+      ],
+      "chemistry": [
+        "battery-class"
+      ],
+      "manufacturer": [
+        "battery-class"
+      ],
+      "deviceName": [
+        "battery-class"
+      ],
+      "uniqueId": [
+        "battery-class"
+      ],
+      "serialNumber": [
+        "battery-class"
+      ],
+      "designCapacity": [
+        "battery-class",
+        "winrt-battery"
+      ],
+      "fullChargeCapacity": [
+        "battery-class",
+        "winrt-battery"
+      ],
+      "remainingCapacity": [
+        "battery-class",
+        "winrt-battery"
+      ],
+      "defaultAlert1": [
+        "battery-class"
+      ],
+      "defaultAlert2": [
+        "battery-class"
+      ],
+      "criticalBias": [
+        "battery-class"
+      ],
+      "cycleCount": [
+        "battery-class"
+      ],
+      "powerState": [
+        "battery-class"
+      ],
+      "acOnline": [
+        "power-status"
+      ],
+      "voltage": [
+        "battery-class"
+      ],
+      "rate": [
+        "battery-class",
+        "winrt-battery"
+      ],
+      "estimatedRuntime": [
+        "power-status",
+        "battery-class"
+      ],
+      "chargePercent": [
+        "power-status"
+      ],
+      "batteryFlag": [
+        "power-status"
+      ],
+      "batterySaver": [
+        "power-status"
+      ],
+      "reportedStatus": [
+        "winrt-battery"
+      ]
+    }
+  },
+  "redaction": {
+    "profile": "public",
+    "rulesVersion": 1,
+    "timeShift": true,
+    "ledger": [
+      {
+        "rule": "R-01",
+        "count": 1
+      },
+      {
+        "rule": "R-02",
+        "count": 1
+      },
+      {
+        "rule": "R-05",
+        "count": 1
+      },
+      {
+        "rule": "R-08",
+        "count": 1
+      }
+    ],
+    "canary": {
+      "checked": 9,
+      "hits": 0
+    }
+  }
+}
