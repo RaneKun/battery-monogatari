@@ -116,7 +116,8 @@ Efforts are focused hours for one developer who has the code drafted by Claude a
 - **Objective.** Agree on the twelve questions, the 27-field catalogue and dossier schema 0.1 before code depends on them.
 - **Acceptance criteria.**
   - This plan and the design document are merged.
-  - `docs/schemas/dossier.schema.json` is valid JSON Schema 2020-12 and both synthetic samples pass `build/scripts/verify-dossier.ps1`.
+  - `docs/schemas/dossier.schema.json` is valid JSON Schema 2020-12 and both synthetic samples validate against it (run by hand, for example with PowerShell 7.4 `Test-Json -SchemaFile`; the repository and CI do not do this until C0-13).
+  - Both samples pass `build/scripts/verify-dossier.ps1`, which today checks only size, JSON syntax and five patterns (design section 7).
   - The decisions in section 6 are answered, or their defaults accepted in writing in the pull request.
 - **Expected output.** `docs/spikes/c0-truth-probe-plan.md`, `docs/spikes/c0-truth-probe-design.md`, `docs/schemas/dossier.schema.json`, two files in `samples/dossiers/`.
 - **Effort.** 2–3 h (review and merge).
@@ -205,7 +206,7 @@ Efforts are focused hours for one developer who has the code drafted by Claude a
   - Run as a standard user on at least two devices. The notes say whether it works without elevation, how long it takes and how large the file is. The exact option syntax is confirmed once with `powercfg /batteryreport /?` [R8].
   - `ReportShape` writes the element-name tree, counts, attribute names and the timestamp and duration formats, without values, into `docs/spikes/c0-powercfg-xml-structure.md`.
   - The scrubber is default-deny on leaf text (design section 6.3), with an allow-list built from observed files and one line of justification per entry. A unit test plants canaries in every leaf.
-  - One scrubbed real report is committed as `samples/reports/*.xml` and passes `verify-dossier`.
+  - One scrubbed real report is committed as `samples/reports/*.xml` and passes `verify-dossier`. It does not come from a dossier (decision 3), so this task decides how the maintainer produces it. A person reads all of it before it is committed.
 - **Expected output.** `Monogatari.Reports`: `PowercfgRunner`, `ReportShape`, `ReportScrubber`; the sample; the structure notes.
 - **Effort.** 9–10 h.
 - **Depends on.** C0-02.
@@ -242,7 +243,7 @@ Efforts are focused hours for one developer who has the code drafted by Claude a
   - Model and `System.Text.Json` source-generated context (no reflection). camelCase, stable order, UTF-8, LF, two-space indent, trailing newline. A custom converter writes each `ProbeValue` as the plain JSON value.
   - The same input gives byte-identical output (golden test). Reading either sample and writing it again gives identical bytes.
   - `summary.fieldAvailability` is computed, not typed.
-  - Size at most 1 MB. When over, drop embedded report text first, then extra samples; never drop redaction data.
+  - Size at most 1 MB. When over, drop extra samples; never drop redaction data. (Schema 0.1 has no embedded report text.)
 - **Expected output.** `Monogatari.Diagnostics/Dossiers/*`, golden files.
 - **Effort.** 7–8 h.
 - **Depends on.** C0-02.
@@ -265,9 +266,9 @@ Efforts are focused hours for one developer who has the code drafted by Claude a
 
 - **Objective.** One verification that the maintainer, CI and a user all run.
 - **Acceptance criteria.**
-  - `probe verify <file>` and `build/scripts/verify-dossier.ps1` both check: valid JSON of at most 1 MB; the schema; the scan patterns (the existing five plus SID, e-mail, UNC path and IPv4); self-consistency, meaning every recorded raw buffer decoded with the production decoders equals the stored parsed value; the redaction block present with profile `public` and zero hits.
+  - `probe verify <file>` and `build/scripts/verify-dossier.ps1` both check: valid JSON of at most 1 MB; the schema; the scan patterns (the existing five plus SID, e-mail, UNC path, IPv4, long hex runs outside `rawHex`, and drive paths with either slash); self-consistency, meaning every recorded raw buffer decoded with the production decoders equals the stored parsed value; shifted dates between 2015 and 2040; the redaction block present with profile `public` and zero hits.
   - PowerShell's `Test-Json -SchemaFile` accepts the 2020-12 schema. If it does not, the script keeps its pattern scan and the schema check runs inside the Probe, and the task notes which keywords were the problem.
-  - The eight negative cases in design section 8 are unit tests (GUID run ID, local-full profile, unknown field, serial value present, Available without value, path in detail, over-precise date, non-zero canary hits).
+  - The negative cases in design section 8 are unit tests (GUID run ID, local-full profile, unknown field, serial value present, Available without value, path in detail, over-precise date, non-zero canary hits, value with redacted, redacted on NotReported, Stale without value, report text, embedded true).
   - CI `fixtures-scan` runs it on `samples/`.
 - **Expected output.** `Monogatari.Diagnostics/Verification/*`, the updated script, tests.
 - **Effort.** 5–6 h.
@@ -378,7 +379,7 @@ Defaults apply if you say nothing; each can be reversed by a one-line change.
 
 1. **Test-stack pairing (AD-11).** The audit asks C0 to validate the Avalonia headless pairing. That is UI work. Default: move it to SP1 and accept ADR-0003 for the non-UI projects only.
 2. **Manufacture date.** Default: keep year and month only (rule R-09), because the day adds identification and little value.
-3. **Report inside the dossier.** Default: embed the scrubbed powercfg XML in the dossier (at most 600 KB) so that one file upload carries everything; `--no-report` leaves it out.
+3. **Report inside the dossier.** Default: **off**. The dossier records outcome and size only, and schema 0.1 rejects report text. Turning it on is a separate, reviewed change (schema 0.2) made only after the C0-08 leaf-canary tests, the C0-12 redaction and canary tests and the C0-13 verifier tests pass, and a scrubbed real report has been read end to end. Until then a community dossier does not carry the report.
 4. **ARM64 build in the release.** Default: not in v0.0.1, because no ARM64 hardware has run it. The ARM64 CI job stays.
 5. **Network ban.** Default: ban `System.Net.Http` and sockets for the whole repository (C0-02), lifted by an ADR if an updater is ever wanted.
 6. **WMI and SMBIOS.** Default: stay out of C0, as the audit says; revisit only if G-A fails.

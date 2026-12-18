@@ -181,10 +181,22 @@
           "detail": "BatteryReport.RemainingCapacityInMilliwattHours",
           "call": 0
         },
+        "cycleCount": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
+        },
+        "voltage": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
+        },
         "rate": {
           "availability": "NotReported",
           "detail": "BatteryReport.ChargeRateInMilliwatts",
           "call": 0
+        },
+        "temperature": {
+          "availability": "Unsupported",
+          "detail": "no equivalent in BatteryReport"
         },
         "reportedStatus": {
           "availability": "Available",

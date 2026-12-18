@@ -1,8 +1,8 @@
 # C0 design — provider abstraction, dossier schema, redaction rules, sample output
 
-Status: proposed, 17 Dec 2026. Companion to [c0-truth-probe-plan.md](c0-truth-probe-plan.md); task numbers (C0-nn), questions (Q1 to Q12) and references ([R1] to [R12]) are defined there.
+Status: proposed, 17 Dec 2026. Companion to [c0-truth-probe-plan.md](c0-truth-probe-plan.md); task numbers (C0-nn), questions (Q1 to Q12) and references ([R1] to [R12]) are defined there. This is a design: the Probe does not exist yet, and section 7 lists which privacy checks run today.
 
-**What has been checked.** The code in section 2 was compiled inside the real `Monogatari.Core` and `Monogatari.Providers.Windows` projects with the repository's `Directory.Build.props` (warnings as errors, SDK 10.0.116); the three third-party analyzers were not available offline, so expect a few more messages from them. The schema was validated against both samples and rejects eight deliberately bad variants. The raw bytes in the laptop sample are decoded by the compiled decoder to the same values as the parsed fields. **Not checked:** anything that needs Windows, CsWin32 output, PowerShell's `Test-Json`, or the BannedSymbols syntax.
+**What has been checked.** The code in section 2 was compiled inside the real `Monogatari.Core` and `Monogatari.Providers.Windows` projects with the repository's `Directory.Build.props` (warnings as errors, SDK 10.0.116); the three third-party analyzers were not available offline, so expect a few more messages from them. The schema was validated against both samples and rejects the bad variants listed in section 8; PowerShell 7.4.6 `Test-Json` (on Linux) and Python `jsonschema` agree on them. The raw bytes in the laptop sample are decoded by the compiled decoder to the same values as the parsed fields. **Not checked:** anything that needs Windows, CsWin32 output, or the BannedSymbols syntax.
 
 ## 1. Principles
 
@@ -182,6 +182,7 @@ Design choices worth knowing:
 - `CallRecord.Output` holds the bytes **before** redaction. Redaction belongs to the dossier builder, so a local capture stays replayable.
 - `DeviceCapture.Handle` never leaves memory. The dossier uses `d0`, `d1` and so on.
 - Notes are codes from a fixed vocabulary, never text from Windows.
+- `IncludePowercfg` decides whether powercfg runs. It never puts report text in the dossier (plan, section 6, decision 3).
 - `ICanarySink` lives in Core so that Providers.Windows, which references only Core, can report the sensitive strings it sees.
 - Names avoid the repository's analyzer rules: `Whole` and `Bits` instead of `Integer` and `Set` (reserved words in other .NET languages), `ReadingRemarks` instead of a name ending in `Flags`, and explicit `public` on interface members.
 
@@ -336,7 +337,7 @@ The `accessDenied` row is the direct evidence for Q1.
 
 ## 3. Field catalogue
 
-27 fields. This table is generated from the same list as `FieldCatalogue.cs` and the schema.
+27 fields. This table defines the 27-field contract. The JSON schema enforces the corresponding value kinds. C0-02 must keep the C# FieldCatalogue consistent with this contract; automatic generation is not yet implemented.
 
 The powercfg report is kept as a report in v0.0.1 and is not decoded into fields. "Expected from" is a prediction (see the plan's table), not a result.
 
@@ -385,15 +386,17 @@ File: `docs/schemas/dossier.schema.json` (JSON Schema 2020-12). Every object has
 | `sources` | one entry per source: id, kind, status, duration, notes (codes) |
 | `devices` | `d0`, `d1`, ...: class, `hardwareId` without instance part, which sources saw it |
 | `observations` | per source, device and sample: millisecond offset, `calls` (API, level, outcome, native error, microseconds, `rawHex`), and `fields` keyed by catalogue id |
-| `reports.powercfg` | attempted, outcome, exit code, duration, XML size and whether the scrubbed text is embedded, HTML size |
+| `reports.powercfg` | attempted, outcome, exit code, duration, XML size, `embedded` (always `false` in 0.1; there is no field for the report text), HTML size |
 | `summary` | batteries found; for each field, the sources that returned an Available value |
 | `redaction` | profile (`public` only), rules version, time shift flag, ledger of rule counts, canary counts |
 
-A reading is `availability` plus, when Available, a `value` or a `redacted` rule id, and optionally `unit`, `flags`, `detail` (a restricted pattern: API and level names only) and `call` (the index into the observation's calls).
+A reading is `availability` plus, when Available or Stale, exactly one of `value` or a `redacted` rule id (never both; other availabilities carry neither), and optionally `unit`, `flags`, `detail` (API and level names or a short fixed phrase, under a restricted pattern) and `call` (the index into the observation's calls).
 
-**What the schema enforces.** The field list is closed. Identifier fields (`serialNumber`, `uniqueId`) can never carry a value. `manufactureDate` must be `YYYY-MM`. Available needs a value or a `redacted` rule, and any other availability must have no value. `detail` cannot hold a path. `rawHex` is lowercase hex. `redaction.profile` can only be `public`, and `canary.hits` can only be 0, so a Local-full dossier or a dossier with a canary hit never validates.
+**What the schema enforces.** The field list is closed. Identifier fields (`serialNumber`, `uniqueId`) can never carry a value. `manufactureDate` must be `YYYY-MM`. Available and Stale need exactly one of `value` or `redacted`; NotReported, Unsupported and Failed have neither. `detail` cannot hold a backslash, a drive-letter path or a leading slash (other path shapes are left to the pattern scan). `rawHex` is lowercase hex. Report text cannot be included: `embedded` must be `false`. `redaction.profile` can only be `public`, and `canary.hits` can only be 0, so a file labelled local-full or reporting a canary hit never validates. The schema checks shape and labels, not whether a string is personal, and it enforces each field's declared value kind: Flag as boolean, Bits as an array of strings, Text as string, Whole as integer, and Number as number. Field-type restrictions apply when a value is present; redacted and unavailable readings retain their existing rules. These structural checks do not establish semantic correctness or privacy safety.
 
-**What verification adds** (C0-13): the file size; the scan patterns; every raw buffer decoded again and compared with the stored value; the plausibility of shifted dates.
+**When it is enforced.** Only when someone runs a validator by hand. Neither `verify-dossier.ps1` nor CI applies the schema until C0-13 (section 7).
+
+**What verification adds** (C0-13, planned): the schema check; the extra scan patterns; every raw buffer decoded again and compared with the stored value; the plausibility of shifted dates; the redaction block.
 
 **Versioning.** 0.x is unstable. A change that adds a field raises the minor number; a pattern or wording relaxation raises the patch number. The verifier accepts only the minor version it knows, and old files are migrated by a script, not by a promise. At 1.0 the schema follows semantic versioning.
 
@@ -413,10 +416,12 @@ A reading is `availability` plus, when Available, a `value` or a `redacted` rule
 
 ## 6. Redaction rules
 
+**Status: planned.** Nothing in this section is implemented yet. C0-08 builds the report scrub; C0-12 builds the other rules, the canary check and the time shift.
+
 ### 6.1 Profiles
 
 - **`public`** (the default). Everything below. The only profile the schema accepts and the only one the issue form is meant for.
-- **`local-full`.** Keeps identifiers and finer dates for debugging on your own machine (it skips R-01, R-02, R-05, R-09 and R-10). The rules that say "never collected" still hold, so it still contains no paths, names or error text. It is written to `*.local.json`, which `.gitignore` excludes and the schema rejects. The Probe prints a warning every time, and nothing offers it for upload.
+- **`local-full`.** Keeps identifiers and finer dates for debugging on your own machine (it skips R-01, R-02, R-05, R-08, R-09 and R-10). The rules that say "never collected" still hold, so it still contains no paths, names or error text. It is written to `*.local.json`; the schema rejects it, and C0-12 adds the `.gitignore` entry (there is none today). The Probe prints a warning every time, and nothing offers it for upload.
 
 ### 6.2 Rules
 
@@ -444,7 +449,7 @@ The ledger counts only rules that changed or removed something in this file (R-0
 
 ### 6.3 powercfg report scrub (R-10)
 
-The structure of the report is unknown until real files have been read, so the scrub works on **leaf values**, not on element names:
+The scrub applies to report files committed to `samples/reports/`, and to embedded text if that is ever enabled (plan, section 6, decision 3). The structure of the report is unknown until real files have been read, so the scrub works on **leaf values**, not on element names:
 
 1. Parse with a reader that refuses DTDs and resolves no entities, with a size cap.
 2. Keep every element and attribute name: the structure is what the corpus is for.
@@ -467,7 +472,19 @@ One offset per file, uniform between minus 365 and plus 365 days with a random t
 
 ## 7. Verification and exit codes
 
-`probe verify` and `verify-dossier.ps1` run the same checks, in this order: size and JSON validity; schema; scan patterns; self-consistency of raw bytes against stored values; redaction block (profile `public`, hits 0).
+| Protection | Today | Planned |
+| --- | --- | --- |
+| File size at most 1 MB; `.json` parses | `verify-dossier.ps1`, run by CI `fixtures-scan` | |
+| Patterns: drive-letter path (backslash, or forward slash into `users`, `windows` or `program files`), user-profile path, Linux home path, MAC-like string, GUID | `verify-dossier.ps1`, run by CI `fixtures-scan` | |
+| Schema validation | Manual only | C0-13 |
+| Serial numbers, unique IDs, computer and user names | **Not detected** (the schema only prohibits `value` on the two identifier fields) | C0-12 (redaction, canary) |
+| SID, UNC path, e-mail, IPv4, long hex runs, other forward-slash drive paths | **Not detected** | C0-12, C0-13 |
+| Zeroed identifier buffers, time shift, report scrub | None | C0-08, C0-12 |
+| Raw bytes against stored values, shifted-date range, redaction block | None | C0-13 |
+
+A pass from today's script does not show that a file is redacted. Until C0-12 and C0-13 are done, commit no real dossier, and commit the C0-08 report only after a person has read all of it.
+
+When C0-13 is done, `probe verify` and `verify-dossier.ps1` will run the same checks, in this order: size and JSON validity; schema; scan patterns; self-consistency of raw bytes against stored values; shifted-date range; redaction block (profile `public`, hits 0).
 
 | Exit code | Meaning |
 | --- | --- |
@@ -512,16 +529,23 @@ Excerpt from the laptop sample:
 }
 ```
 
-How the samples were checked: both validate against the schema; neither triggers any pattern in `verify-dossier.ps1`; the BATTERY_INFORMATION and BATTERY_STATUS bytes in the laptop sample decode, with the compiled decoder, to the stored values; the redacted buffers are all zero; eight deliberately broken variants (GUID run ID, local-full profile, unknown field, serial value present, Available without value, path in `detail`, date with a day, canary hits not zero) are rejected.
+How the samples were checked: both validate against the schema (run by hand); neither triggers any pattern in `verify-dossier.ps1`; the BATTERY_INFORMATION and BATTERY_STATUS bytes in the laptop sample decode, with the compiled decoder, to the stored values; the redacted buffers are all zero; deliberately broken variants are rejected (GUID run ID, local-full profile, unknown field, serial value present, Available without value, path in `detail` with either slash, date with a day, canary hits not zero, value together with `redacted`, `redacted` on NotReported, Stale without value, report text, `embedded` true).
 
 ## 9. Assumptions and open points
 
 - Every cell marked H in the plan's prediction table is a hypothesis until a field run says otherwise.
 - The `platformRole` names come from recall of the Windows platform-role enumeration, not from a page; C0-09 checks them against the real enum.
 - The registry BIOS strings and the power-capability fields are expected to exist on both test machines; C0-09 confirms.
-- Whether PowerShell's `Test-Json` accepts a 2020-12 schema is confirmed in C0-13; the fallback is written there.
+- PowerShell 7.4.6 on Linux accepts the 2020-12 schema with `Test-Json`; PowerShell 7.6.11 on Windows 11 also validates both synthetic dossiers successfully; C0-13 will integrate schema validation into the automated verification pipeline. The fallback is written there.
 - Whether CsWin32 generates every battery name is confirmed first thing in C0-05.
 - The syntax of the new `BannedSymbols.txt` lines is checked when C0-02 builds with the real analyzers.
+
+**Where C0 deliberately narrows the technical design.** These apply to v0.0.1 only.
+
+- TDD 4.5 puts the powercfg XML and HTML in the dossier. C0 records outcome and sizes only, until decision 3 of the plan is reversed.
+- TDD 4.5 also lists WMI instances and device-tree entries. C0 collects neither, beyond `hardwareId`.
+- TDD 17.1 lets Local-full keep computer and user names and profile paths. C0 never collects them into any file.
+- TDD 4.3 gives powercfg 30 seconds. The Probe allows 60, because Q8 measures how long it takes.
 
 ## 10. Starter code
 

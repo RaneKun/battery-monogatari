@@ -317,12 +317,8 @@
                   "minimum": 0
                 },
                 "embedded": {
-                  "type": "boolean"
-                },
-                "text": {
-                  "type": "string",
-                  "maxLength": 700000,
-                  "description": "The scrubbed report. Present only when embedded is true."
+                  "const": false,
+                  "description": "Always false in schema 0.1, which has no field for report text. Embedding needs a schema change."
                 }
               }
             },
@@ -715,7 +711,7 @@
         },
         "detail": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_./ :()+,-]{0,120}$"
+          "pattern": "^(?!/)(?!.*[A-Za-z]:/)[A-Za-z0-9_./ :()+,-]{0,120}$"
         },
         "call": {
           "type": "integer",
@@ -728,10 +724,14 @@
       },
       "allOf": [
         {
+          "$comment": "Available and Stale carry exactly one of value or redacted. Every other availability carries neither.",
           "if": {
             "properties": {
               "availability": {
-                "const": "Available"
+                "enum": [
+                  "Available",
+                  "Stale"
+                ]
               }
             },
             "required": [
@@ -739,7 +739,7 @@
             ]
           },
           "then": {
-            "anyOf": [
+            "oneOf": [
               {
                 "required": [
                   "value"
@@ -754,8 +754,17 @@
           },
           "else": {
             "not": {
-              "required": [
-                "value"
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "redacted"
+                  ]
+                }
               ]
             }
           }
@@ -832,6 +841,30 @@
             ]
           },
           "properties": {
+            "batteryPresent": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "boolean" } } }] },
+            "acOnline": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "boolean" } } }] },
+            "batterySaver": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "boolean" } } }] },
+            "capabilities": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "array" } } }] },
+            "powerState": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "array" } } }] },
+            "batteryFlag": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "array" } } }] },
+            "capacityUnit": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "technology": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "chemistry": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "manufacturer": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "deviceName": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "reportedStatus": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "string" } } }] },
+            "designCapacity": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "fullChargeCapacity": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "remainingCapacity": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "defaultAlert1": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "defaultAlert2": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "criticalBias": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "cycleCount": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "voltage": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "rate": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "estimatedRuntime": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "chargePercent": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "integer" } } }] },
+            "temperature": { "allOf": [{ "$ref": "#/$defs/reading" }, { "properties": { "value": { "type": "number" } } }] },
             "manufactureDate": {
               "allOf": [
                 {
