@@ -4,9 +4,9 @@
     "net10.0-windows10.0.19041": {
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.344, )",
-        "resolved": "3.0.344",
-        "contentHash": "SoujFQ4sDV+tx0NzVKq6mfjpguPJHySmylKoSJvh/FlHc38Dd4R43a9kNF1zH8inxtB40pzkbgUuk5Sk2l3PWA=="
+        "requested": "[3.0.359, )",
+        "resolved": "3.0.359",
+        "contentHash": "CBaezvN539ze4Sdr357ulqInzj5KpEWLNNDy+OGwLFPD64MWzG0cxylnuHteoTyFZd/97d8o8NB7qsxIfJL6TA=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
